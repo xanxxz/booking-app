@@ -22,6 +22,7 @@ import {
 import type { BookingFormData, BookingStatus } from '@/types/booking';
 
 import styles from './BookingForm.module.css';
+import DateField from '../UI/DateField/DateField';
 
 type Props = {
   onSubmit: (data: BookingFormData) => void;
@@ -91,34 +92,21 @@ export default function BookingForm({ onSubmit, status }: Props) {
         <Controller
           control={control}
           name='date'
-          rules={{ required: 'Обязательное поле', validate: validateDate }}
-          render={({ field }) => {
-            const hasError = !!errors.date;
-
-            return (
-              <div className={`${styles.field} ${hasError ? styles.fieldError : ''}`}>
-                <label className={styles.label}>Дата</label>
-
-                <DatePicker
-                  selected={field.value ? new Date(field.value) : null}
-                  onChange={(date: Date | null) =>
-                    field.onChange(date ? date.toISOString().split('T')[0] : '')
-                  }
-                  minDate={today}
-                  maxDate={maxDate}
-                  dateFormat='dd.MM.yyyy'
-                  locale='ru'
-                  placeholderText='Выберите дату'
-                  disabled={loading}
-                  className={styles.input}
-                />
-
-                {errors.date?.message && (
-                  <span className={styles.error}>{errors.date.message}</span>
-                )}
-              </div>
-            );
+          rules={{
+            required: 'Обязательное поле',
+            validate: validateDate,
           }}
+          render={({ field }) => (
+            <DateField
+              label='Дата'
+              value={field.value}
+              onChange={field.onChange}
+              error={errors.date?.message}
+              disabled={loading}
+              minDate={today}
+              maxDate={maxDate}
+            />
+          )}
         />
 
         <Controller

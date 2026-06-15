@@ -37,7 +37,7 @@ npm run start
 
 Проект разделён на три слоя: UI-компоненты, бизнес-логика (хуки) и утилиты.
 
-- UI: переиспользуемые компоненты (`Input`, `Select`, `Button`) без бизнес-логики, управляемые через props; поддерживают состояния `error`, `loading`, `disabled`.
+- UI: переиспользуемые компоненты (`Input`, `Select`, `Button`, `DateField`) без бизнес-логики, управляемые через props; поддерживают состояния `error`, `loading`, `disabled`.
 - Логика бронирования: хук `useBooking` с состояниями `form` → `loading` → `success`, функция отправки формы (mock через `setTimeout`), хранение данных и сброс состояния.
 - Utils: чистые функции и константы (`validateName`, `validatePhone`, `validateDate`, `validateGuests`, `validateTime`, `formatPhone`, `formatDateRu`, `TIME_SLOTS`) для переиспользования и тестируемости.
 
