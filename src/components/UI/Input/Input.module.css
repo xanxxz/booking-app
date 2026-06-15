@@ -1,0 +1,39 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #C8963E;
+  box-shadow: 0 0 0 3px rgba(200, 150, 62, 0.15);
+}
+
+.errorInput {
+  border-color: #d33;
+}
+
+.errorInput:focus {
+  border-color: #d33;
+  box-shadow: 0 0 0 3px rgba(221, 51, 51, 0.15);
+}
+
+.errorText {
+  font-size: 12px;
+  color: #d33;
+  line-height: 1.2;
+}

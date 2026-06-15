@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Booking App
 
-## Getting Started
+Приложение для бронирования столика с формой, валидацией и экраном подтверждения.
 
-First, run the development server:
+## Стек
+- Next.js 16 (App Router)
+- React 19 + TypeScript
+- React Hook Form
+- react-datepicker
+- date-fns
+- framer-motion
+- react-icons
+- CSS Modules
+
+## Запуск проекта
+
+Установка зависимостей:
+
+```bash
+npm install
+```
+
+Запуск в режиме разработки:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Сборка и запуск production:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Архитектура
 
-## Learn More
+Проект разделён на три слоя: UI-компоненты, бизнес-логика (хуки) и утилиты.
 
-To learn more about Next.js, take a look at the following resources:
+- UI: переиспользуемые компоненты (`Input`, `Select`, `Button`) без бизнес-логики, управляемые через props; поддерживают состояния `error`, `loading`, `disabled`.
+- Логика бронирования: хук `useBooking` с состояниями `form` → `loading` → `success`, функция отправки формы (mock через `setTimeout`), хранение данных и сброс состояния.
+- Utils: чистые функции и константы (`validateName`, `validatePhone`, `validateDate`, `validateGuests`, `validateTime`, `formatPhone`, `formatDateRu`, `TIME_SLOTS`) для переиспользования и тестируемости.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Форма бронирования
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Поля:
 
-## Deploy on Vercel
+- Имя
+- Телефон (маска + автоформат)
+- Дата (от сегодня до +90 дней)
+- Время (диапазон 12:00–22:00)
+- Гости (1–12)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Валидация реализована кастомными синхронными функциями и интегрирована с `react-hook-form`. Ошибки отображаются под полями.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## UI особенности
+
+- Кастомный `Select` с анимациями на `framer-motion`.
+- Маска телефона и автоформатирование.
+- Поддержка состояний `loading` и `disabled` для кнопок и полей.
+- Иконка галочки на экране подтверждения из `react-icons`.
+
+## Состояния приложения
+
+```ts
+type BookingStatus = 'form' | 'loading' | 'success'
+```
+
+## Принятые решения
+
+- Использование `react-hook-form` + `Controller` для интеграции с кастомными компонентами.
+- Разделение UI и бизнес-логики для лучшей поддерживаемости.
+- `utils-first` подход: чистые функции в отдельной папке.
+- Локальное состояние — Redux/Zustand не используются как избыточные для этого проекта.
+
+## Что можно улучшить
+
+- Заменить `setTimeout` на реальный API.
+- Добавить схемы валидации через Zod вместо ручной валидации.
+- Добавить toast-уведомления для success/error.
+- Улучшить доступность кастомного `Select` (keyboard nav, aria).
+- Добавить unit-тесты для `utils` и формы.
+
+## Структура (рекомендации по файлам)
+
+- UI-компоненты: `src/components/UI/*`
+- Форма бронирования: `src/components/BookingForm/BookingForm.tsx`
+- Экран подтверждения: `src/components/ConfirmationScreen/ConfirmationScreen.tsx`
+- Хук бронирования: `src/hooks/useBooking.ts`
+- Утилиты: `src/utils/*`
