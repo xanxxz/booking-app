@@ -18,7 +18,7 @@
   border: 1px solid #ddd;
   border-radius: 8px;
   background: #fff;
-  font-size: 14px;
+  font-size: 16px;
   cursor: pointer;
 
   display: flex;
@@ -79,7 +79,7 @@
 .option {
   padding: 10px 12px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 16px;
 
   transition: background 0.15s ease;
 }
